@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { migrationGuides } from "@/lib/guides";
+import LanguageSwitcher from "@/components/language-switcher";
 
 export const metadata = {
   title: "Migration guides | Informy",
@@ -11,7 +12,7 @@ export default function GuidesPage() {
     <main className="content-page">
       <header className="content-header">
         <Link className="brand" href="/"><span className="brand-mark">i</span><span>informy</span></Link>
-        <nav><Link href="/news">Latest news</Link><Link href="/cases">Case studies</Link><Link href="/">Home</Link></nav>
+        <nav><Link href="/news">Latest news</Link><Link href="/cases">Case studies</Link><Link href="/">Home</Link></nav><LanguageSwitcher />
       </header>
       <section className="content-hero">
         <span className="eyebrow">START WITH THE RULES</span>
