@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import { homeCopy, isRtlLocale, type Locale, locales } from "@/lib/i18n";
 
 type LocaleContextValue = {
@@ -11,26 +11,50 @@ type LocaleContextValue = {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 const STORAGE_KEY = "informy-language";
+const CHANGE_EVENT = "informy-locale-change";
+let volatileLocale: Locale = "en";
+
+function readLocale(): Locale {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved && locales.includes(saved as Locale)) {
+      volatileLocale = saved as Locale;
+      return volatileLocale;
+    }
+  } catch {
+    // Use the in-memory selection when browser storage is unavailable.
+  }
+  return volatileLocale;
+}
+
+function subscribeToLocaleChanges(onChange: () => void) {
+  window.addEventListener(CHANGE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function getServerLocale(): Locale {
+  return "en";
+}
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const locale = useSyncExternalStore(
+    subscribeToLocaleChanges,
+    readLocale,
+    getServerLocale,
+  );
 
   const setLocale = useCallback((nextLocale: Locale) => {
-    setLocaleState(nextLocale);
+    volatileLocale = nextLocale;
     try {
       window.localStorage.setItem(STORAGE_KEY, nextLocale);
     } catch {
       // Language selection still works for the current page if storage is unavailable.
     }
-  }, []);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && locales.includes(saved as Locale)) setLocaleState(saved as Locale);
-    } catch {
-      // Keep English as the default when browser storage is unavailable.
-    }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   }, []);
 
   useEffect(() => {

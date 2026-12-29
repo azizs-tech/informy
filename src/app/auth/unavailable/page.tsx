@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AuthenticationUnavailablePage() {
   return (
     <main className="auth-page">
@@ -8,7 +10,7 @@ export default function AuthenticationUnavailablePage() {
           This deployment is missing its Neon Auth environment configuration.
           Please try again after the application has been configured.
         </p>
-        <a className="solid-link" href="/">Return to Informy</a>
+        <Link className="solid-link" href="/">Return to Informy</Link>
       </section>
     </main>
   );
