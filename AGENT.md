@@ -11,7 +11,7 @@ Success means information is understandable, searchable, accessible on mobile, a
 |---|---|---|
 | Product foundation | 🟡 | `README.md`, `masterplan.md` |
 | Web application shell | 🟡 | `src/app/` |
-| Content and legal verification | ❌ | Planned |
+| Content and legal verification | 🟡 | `src/lib/guides.ts`, `src/app/guides/` |
 | Case studies and moderation | ❌ | Planned |
 | Authentication and database | ❌ | Planned |
 | Automated quality checks | 🟡 | `.github/workflows/ci.yml` |
@@ -78,8 +78,8 @@ Definition of done: implementation complete, tests added where appropriate, lint
 | ID | Status | Description | Acceptance |
 |---|---|---|---|
 | T-01 | Complete · merged to main · 2026-12-29 | Bootstrap repository guidance, app shell, Docker, and CI. | App scaffold exists; docs and environment template exist; CI runs lint/typecheck/tests/build; Dockerfile is present. |
-| T-02 | In progress · agent-openai · 2026-12-29 | Build the initial content hub skeleton for news and student case studies. | Public listing/detail routes and editorial preview routes exist; only published and reviewed content is visible; no persistence or auth is claimed. |
-| T-03 | Planned | Build the guides and official-source content experience. | Responsive guide pages show source, review date, and clear official-information labeling. |
+| T-02 | Done · PR #2 merged · 2026-12-29 | Build the initial content hub skeleton for news and student case studies. | Public listing/detail routes and editorial preview routes exist; only published and reviewed content is visible; no persistence or auth is claimed. |
+| T-03 | In progress · agent-openai · 2026-12-29 | Build the guides and official-source content experience. | Responsive guide pages show source, review date, and clear official-information labeling. |
 | T-04 | Planned | Design PostgreSQL schema and data access for content and case studies. | Schema and migration plan reviewed; no hosted migration without owner approval. |
 | T-05 | Planned | Implement persistent case-study submission, admin moderation, and search. | Secure submissions are pending; only approved, anonymized, consented cases are published and searchable. |
 | T-06 | Planned | Implement four-language content and translation review workflow. | English, Persian, Russian, and Arabic content can be managed; translations are reviewable before publication. |
