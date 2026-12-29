@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@neon/auth": "0.10.0",
+    "@neondatabase/serverless": "1.2.2",
     "next": "16.5.3",
     "react": "19.1.0",
     "react-dom": "19.1.0"
