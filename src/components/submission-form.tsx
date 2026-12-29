@@ -20,7 +20,8 @@ export default function SubmissionForm({ type }: { type: SubmissionType }) {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = {
       locale,
       title: form.get("title"),
@@ -37,7 +38,7 @@ export default function SubmissionForm({ type }: { type: SubmissionType }) {
       const response = await fetch(`/api/submissions/${type}`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? copy.error);
-      setError(false); setMessage(copy.success); event.currentTarget.reset();
+      setError(false); setMessage(copy.success); formElement.reset();
     } catch (e) { setError(true); setMessage(e instanceof Error ? e.message : copy.error); }
     finally { setBusy(false); }
   }
