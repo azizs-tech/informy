@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SignInForm from "./sign-in-form";
 
 type SignInPageProps = {
@@ -23,6 +24,8 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
         <SignInForm redirectTo={redirectTo} />
         <p className="auth-footnote">
           Accounts are invitation-only. Public registration is disabled.
+          <br />
+          <Link href="/auth/account-setup">First-time password setup or forgot password?</Link>
         </p>
       </section>
     </main>
