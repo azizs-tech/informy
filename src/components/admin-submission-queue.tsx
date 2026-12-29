@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Item = {
   id: string;
@@ -23,7 +23,7 @@ export default function AdminSubmissionQueue({ type }: { type: "cases" | "news" 
   const [message, setMessage] = useState("");
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
 
-  async function load() {
+  const load = useCallback(async () => {
     setBusy(true);
     try {
       const response = await fetch(`/api/admin/submissions/${type}`, { cache: "no-store" });
@@ -45,9 +45,11 @@ export default function AdminSubmissionQueue({ type }: { type: "cases" | "news" 
     } finally {
       setBusy(false);
     }
-  }
+  }, [type]);
 
-  useEffect(() => { void load(); }, [type]);
+  // Initial data load is an external synchronization with the protected API.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { void load(); }, [load]);
 
   function update(id: string, key: string, value: string | boolean) {
     setDrafts((current) => ({ ...current, [id]: { ...current[id], [key]: value } }));
