@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { getStaffAccess } from "@/lib/auth/staff";
 import SignOutButton from "@/components/auth/sign-out-button";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const access = await getStaffAccess();
 
