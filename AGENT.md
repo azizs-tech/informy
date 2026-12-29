@@ -32,8 +32,8 @@ Informy is a multilingual information platform for foreign students in Russia. I
 | T-01 | Complete | Project foundation and CI |
 | T-02 | Complete | News and student case-study content hub skeleton |
 | T-03 | Complete | Introductory migration guides and legal-source metadata |
-| T-04 | In progress | Multilingual interface foundation: four languages, language switcher, RTL support |
-| T-05 | Planned | Complete translation coverage and translation review workflow |
+| T-04 | Complete | Multilingual interface foundation: four languages, language switcher, RTL support |
+| T-05 | In progress | Complete translation coverage and translation review workflow |
 | T-06 | Planned | Neon/PostgreSQL schema and data-access layer |
 | T-07 | Planned | Authentication, moderation, persistent content management, and search |
 | T-08 | Planned | Render deployment readiness and operational checks |
