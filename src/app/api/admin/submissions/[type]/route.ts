@@ -13,7 +13,7 @@ export async function GET(_request: Request, context: { params: Promise<{ type: 
   if (type === "cases") {
     const rows = await sql`
       SELECT s.id, s.status, s.submitted_at, s.submitter_contact, s.consent_to_publish,
-             t.locale, t.title, t.narrative AS body
+             t.locale, t.title, t.summary, t.narrative AS body
       FROM case_submissions s
       JOIN case_submission_translations t ON t.submission_id = s.id
       WHERE s.status IN ('pending_review','in_review')
@@ -72,7 +72,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
         FROM case_submissions s JOIN case_submission_translations t ON t.submission_id=s.id AND t.locale=${locale}
         WHERE s.id=${id} AND s.status IN ('pending_review','in_review')
       ), saved AS (
-        UPDATE case_submission_translations t SET title=${title}, narrative=${body}
+        UPDATE case_submission_translations t SET title=${title}, summary=${summary || title}, narrative=${body}
         FROM source WHERE t.submission_id=source.id AND t.locale=source.locale RETURNING t.submission_id
       ), created AS (
         INSERT INTO case_studies(slug,status,consent_to_publish,consent_recorded_at,anonymized,published_at,reviewed_by)
