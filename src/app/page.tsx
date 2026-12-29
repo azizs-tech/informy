@@ -45,6 +45,7 @@ export default function Home() {
           {copy.topics.map((topic, index) => <article className="topic-card" key={topic[0]}>
             <div className="topic-top"><span>0{index + 1}</span><span aria-hidden="true">↗</span></div><h3>{topic[0]}</h3><p>{topic[1]}</p><div className="topic-label">{topic[2]}</div>
             {index === 1 ? <Link className="topic-label" href="/guides">{copy.openGuides} ↗</Link> : null}
+            {index === 3 ? <Link className="topic-label" href="/work">Explore work guidance ↗</Link> : null}
           </article>)}
         </div>
       </section>

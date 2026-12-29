@@ -5,10 +5,10 @@ import LanguageSwitcher from "@/components/language-switcher";
 import { useLocale } from "@/components/locale-provider";
 
 const labels = {
-  en: { guides: "Migration guides", news: "Latest news", cases: "Case studies", home: "Home" },
-  fa: { guides: "راهنمای مهاجرت", news: "آخرین اخبار", cases: "تجربه‌های دانشجویان", home: "خانه" },
-  ru: { guides: "Руководства", news: "Последние новости", cases: "Истории студентов", home: "Главная" },
-  ar: { guides: "أدلة الهجرة", news: "آخر الأخبار", cases: "تجارب الطلاب", home: "الرئيسية" },
+  en: { guides: "Migration guides", news: "Latest news", cases: "Case studies", work: "Work", information: "General information", home: "Home" },
+  fa: { guides: "راهنمای مهاجرت", news: "آخرین اخبار", cases: "تجربه‌های دانشجویان", work: "کار", information: "اطلاعات عمومی", home: "خانه" },
+  ru: { guides: "Руководства", news: "Последние новости", cases: "Истории студентов", work: "Работа", information: "Общая информация", home: "Главная" },
+  ar: { guides: "أدلة الهجرة", news: "آخر الأخبار", cases: "تجارب الطلاب", work: "العمل", information: "معلومات عامة", home: "الرئيسية" },
 } as const;
 
 export default function SiteHeader() {
@@ -21,6 +21,8 @@ export default function SiteHeader() {
         <Link href="/guides">{copy.guides}</Link>
         <Link href="/news">{copy.news}</Link>
         <Link href="/cases">{copy.cases}</Link>
+        <Link href="/work">{copy.work}</Link>
+        <Link href="/information">{copy.information}</Link>
         <Link href="/">{copy.home}</Link>
       </nav>
       <LanguageSwitcher />
