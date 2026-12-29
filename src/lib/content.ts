@@ -50,16 +50,16 @@ export interface CaseStudy {
 export const newsArticles: NewsArticle[] = [];
 export const caseStudies: CaseStudy[] = [];
 
-export function getPublishedNews(language: ContentLanguage): NewsArticle[] {
-  return newsArticles.filter(
+export function getPublishedNews(language: ContentLanguage, articles: NewsArticle[] = newsArticles): NewsArticle[] {
+  return articles.filter(
     (article) =>
       article.status === "published" &&
       article.translations[language]?.reviewed === true,
   );
 }
 
-export function getPublishedCases(language: ContentLanguage): CaseStudy[] {
-  return caseStudies.filter(
+export function getPublishedCases(language: ContentLanguage, studies: CaseStudy[] = caseStudies): CaseStudy[] {
+  return studies.filter(
     (study) =>
       study.status === "published" &&
       study.consentToPublish &&

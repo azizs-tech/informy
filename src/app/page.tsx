@@ -34,6 +34,8 @@ export default function Home() {
           <span>informy</span>
         </Link>
         <nav className="header-nav" aria-label="Main navigation">
+          <Link href="/news">Latest news</Link>
+          <Link href="/cases">Case studies</Link>
           <a href="#pathways">Pathways</a>
           <a href="#how-it-helps">How it helps</a>
           <a href="#languages">Languages</a>
@@ -106,6 +108,11 @@ export default function Home() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="news-promo">
+        <div><div className="eyebrow">KEEP UP TO DATE</div><h2>New information,<br /><em>when it matters.</em></h2><p>Find the latest announcements and updates for international students in Russia.</p></div>
+        <Link className="solid-link" href="/news">Explore latest news ↗</Link>
       </section>
 
       <section className="how-section" id="how-it-helps">
