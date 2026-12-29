@@ -7,7 +7,7 @@ export default function AdminSubmissionQueue({ type }: { type:"cases"|"news" }) 
   const [items,setItems] = useState<Item[]>([]);
   const [busy,setBusy] = useState(true);
   const [message,setMessage] = useState("");
-  const [drafts,setDrafts] = useState<Record<string,Partial<Item>&{anonymized?:boolean}>>({});
+  const [drafts,setDrafts] = useState<Record<string,Partial<Item>&{anonymized?:boolean;sourceUrl?:string|null}>>({});
   async function load() {
     setBusy(true);
     try {
@@ -15,7 +15,7 @@ export default function AdminSubmissionQueue({ type }: { type:"cases"|"news" }) 
       const result = await response.json();
       if (!response.ok) throw new Error(result.error ?? "Could not load submissions.");
       setItems(result.items ?? []);
-      setDrafts(Object.fromEntries((result.items ?? []).map((item:Item)=>[item.id,{title:item.title,summary:item.summary??"",body:item.body,category:item.category??"immigration",anonymized:false}])));
+      setDrafts(Object.fromEntries((result.items ?? []).map((item:Item)=>[item.id,{title:item.title,summary:item.summary??"",body:item.body,category:item.category??"immigration",anonymized:false,sourceUrl:item.source_url??""}])));
       setMessage("");
     } catch(e) { setMessage(e instanceof Error?e.message:"Could not load submissions."); }
     finally { setBusy(false); }
@@ -43,7 +43,7 @@ export default function AdminSubmissionQueue({ type }: { type:"cases"|"news" }) 
         <p><strong>Language:</strong> {item.locale} · <strong>Contact:</strong> {item.submitter_contact??"Not provided"}</p>
         {item.source_url&&<p><a href={item.source_url} target="_blank" rel="noreferrer">Submitted source link</a></p>}
         <label>Title<input value={draft.title??""} onChange={e=>update(item.id,"title",e.target.value)} maxLength={160}/></label>
-        {type==="news"&&<><label>Summary<textarea value={draft.summary??""} onChange={e=>update(item.id,"summary",e.target.value)} maxLength={400}/></label><label>Category<select value={draft.category??"immigration"} onChange={e=>update(item.id,"category",e.target.value)}><option value="immigration">Immigration</option><option value="education">Education</option><option value="announcements">Announcements</option><option value="student-life">Student life</option></select></label></>}
+        {type==="news"&&<><label>Source URL<input value={draft.sourceUrl??""} onChange={e=>update(item.id,"sourceUrl",e.target.value)} placeholder="https://"/></label><label>Summary<textarea value={draft.summary??""} onChange={e=>update(item.id,"summary",e.target.value)} maxLength={400}/></label><label>Category<select value={draft.category??"immigration"} onChange={e=>update(item.id,"category",e.target.value)}><option value="immigration">Immigration</option><option value="education">Education</option><option value="announcements">Announcements</option><option value="student-life">Student life</option></select></label></>}
         <label>Submission text<textarea rows={8} value={draft.body??""} onChange={e=>update(item.id,"body",e.target.value)} maxLength={12000}/></label>
         {type==="cases"&&<label className="checkbox-row"><input type="checkbox" checked={draft.anonymized===true} onChange={e=>update(item.id,"anonymized",e.target.checked)}/>I have removed identifying details and checked privacy.</label>}
         <div className="admin-toolbar"><button type="button" onClick={()=>void act(item,"save")}>Save edits</button><button type="button" onClick={()=>void act(item,"reject")}>Reject</button><button className="solid-link" type="button" onClick={()=>void act(item,"approve")}>Approve and publish</button></div>
