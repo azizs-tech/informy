@@ -1,14 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
-import { useRouteCopy } from "@/lib/route-copy";
+import SubmissionForm from "@/components/submission-form";
 
 export default function SubmitCasePage() {
-  const copy = useRouteCopy().submit;
-  return <main className="content-page"><SiteHeader /><section className="form-page">
-    <span className="eyebrow">{copy.eyebrow}</span><h1>{copy.title}.</h1><p>{copy.description}</p>
-    <div className="notice-panel"><strong>{copy.noticeTitle}</strong><p>{copy.notice}</p></div>
-    <Link className="solid-link" href="/cases">{copy.back}</Link>
-  </section></main>;
+  return <main className="content-page"><SiteHeader/><section className="content-hero"><span className="eyebrow">YOUR EXPERIENCE CAN HELP OTHERS</span><h1>Share your story.</h1><p>Share what happened, what documents or steps helped, and what other students should know.</p><div className="notice-panel"><strong>Privacy and publication</strong><p>Your submission stays private while pending. It is published only after an administrator reviews it, removes identifying details, and confirms your consent.</p></div></section><SubmissionForm type="cases"/><p><Link href="/cases">Back to case studies</Link></p></main>;
 }
