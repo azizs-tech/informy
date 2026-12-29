@@ -1,0 +1,128 @@
+export const locales = ["en", "fa", "ru", "ar"] as const;
+
+export type Locale = (typeof locales)[number];
+
+export const localeNames: Record<Locale, string> = {
+  en: "English",
+  fa: "فارسی",
+  ru: "Русский",
+  ar: "العربية",
+};
+
+export const isRtlLocale = (locale: Locale): boolean =>
+  locale === "fa" || locale === "ar";
+
+export const homeCopy = {
+  en: {
+    navGuides: "Migration guides", navNews: "Latest news", navCases: "Case studies",
+    navPathways: "Pathways", navHow: "How it helps", navLanguages: "Languages", explore: "Explore the guide",
+    eyebrow: "MADE FOR YOUR NEXT CHAPTER", titleStart: "Make sense of your", titleEmphasis: "next step", titleEnd: "in Russia.",
+    heroDescription: "Clear, practical information for international students navigating residence permits and life’s important paperwork in Russia.",
+    exploreOptions: "Explore your options", seeHow: "See how Informy helps", heroNote: "Built to make complicated information feel more approachable.",
+    trust: ["Clear explanations", "Practical next steps", "Student perspectives", "Official sources matter"],
+    start: "A GOOD PLACE TO BEGIN", find: "Find the information", findEnd: "you came for.",
+    intro: "Whether you are just getting started or already preparing documents, take things one clear step at a time.",
+    topics: [
+      ["Understand your options", "Get familiar with РВПО and ВНЖ, the terms you may encounter, and how the pathways differ.", "Start with the basics"],
+      ["Follow the process", "Explore practical, step-by-step guidance designed to make administrative procedures easier to understand.", "Explore migration guides"],
+      ["Learn from experiences", "Read reviewed student case studies to understand what others experienced. Personal stories are not legal rules.", "Case studies — coming soon"],
+    ],
+    openGuides: "Open guides", newsEyebrow: "KEEP UP TO DATE", newsTitle: "New information,", newsEmphasis: "when it matters.",
+    newsDescription: "Find the latest announcements and updates for international students in Russia.", latestNews: "Explore latest news",
+    care: "INFORMATION WITH CARE", official: "Know what is official.", personal: "Learn what is personal.",
+    careDescription: "Migration procedures deserve careful, up-to-date information. Informy is designed to show where guidance comes from, when it was checked, and when something is simply one student’s experience.",
+    principles: [
+      ["Official information, clearly marked", "Guides will link to authoritative sources and show when the information was last reviewed."],
+      ["Real experiences, responsibly shared", "Student stories will be reviewed before publication and kept separate from official requirements."],
+      ["Language should never be a barrier", "Informy supports English, Persian, Russian, and Arabic, with translations reviewed for accuracy."],
+    ],
+    languageEyebrow: "YOUR LANGUAGE, YOUR UNDERSTANDING", languageTitle: "Information should", languageEnd: "feel familiar.",
+    languageDescription: "Choose the language you are most comfortable reading. More translated content will be added and reviewed over time.",
+    languageStatus: "LANGUAGE SUPPORT IS BEING EXPANDED", footer: "Clearer information. More confident next steps.", disclaimer: "Informational project · Not legal advice",
+    languageLabel: "Choose language",
+  },
+  fa: {
+    navGuides: "راهنمای مهاجرت", navNews: "آخرین اخبار", navCases: "تجربه‌های دانشجویان",
+    navPathways: "مسیرها", navHow: "چگونه کمک می‌کند", navLanguages: "زبان‌ها", explore: "مشاهده راهنما",
+    eyebrow: "برای فصل تازه‌ای از زندگی شما", titleStart: "قدم بعدی خود را", titleEmphasis: "بهتر بشناسید", titleEnd: "در روسیه.",
+    heroDescription: "اطلاعات روشن و کاربردی برای دانشجویان بین‌المللی درباره مجوزهای اقامت و امور اداری مهم در روسیه.",
+    exploreOptions: "بررسی گزینه‌ها", seeHow: "ببینید Informy چگونه کمک می‌کند", heroNote: "برای ساده‌تر کردن اطلاعات پیچیده.",
+    trust: ["توضیحات روشن", "گام‌های عملی بعدی", "تجربه دانشجویان", "اهمیت منابع رسمی"],
+    start: "نقطه خوبی برای شروع", find: "اطلاعات مورد نیازتان را", findEnd: "پیدا کنید.",
+    intro: "چه تازه شروع کرده باشید و چه در حال آماده‌سازی مدارک باشید، هر مرحله را با آگاهی پیش ببرید.",
+    topics: [
+      ["گزینه‌های خود را بشناسید", "با РВПО و ВНЖ و تفاوت مسیرهای اقامت آشنا شوید.", "از مبانی شروع کنید"],
+      ["مراحل را دنبال کنید", "راهنمای گام‌به‌گام برای درک ساده‌تر روندهای اداری را بخوانید.", "راهنمای مهاجرت"],
+      ["از تجربه‌ها بیاموزید", "تجربه‌های بررسی‌شده دانشجویان را بخوانید. تجربه شخصی قانون نیست.", "به‌زودی"],
+    ],
+    openGuides: "باز کردن راهنماها", newsEyebrow: "به‌روز بمانید", newsTitle: "اطلاعات تازه،", newsEmphasis: "در زمان مناسب.",
+    newsDescription: "آخرین اطلاعیه‌ها و خبرهای مفید برای دانشجویان بین‌المللی در روسیه.", latestNews: "مشاهده آخرین اخبار",
+    care: "اطلاعات مسئولانه", official: "قانون رسمی را بشناسید.", personal: "تجربه شخصی را جدا بدانید.",
+    careDescription: "روندهای مهاجرتی به اطلاعات دقیق و به‌روز نیاز دارند. Informy منبع راهنما، زمان بررسی و تفاوت میان قانون و تجربه شخصی را روشن می‌کند.",
+    principles: [
+      ["اطلاعات رسمی با منبع مشخص", "راهنماها به منابع معتبر پیوند می‌دهند و تاریخ آخرین بررسی را نشان می‌دهند."],
+      ["انتشار مسئولانه تجربه‌ها", "تجربه دانشجویان پیش از انتشار بررسی و از الزامات رسمی جدا می‌شود."],
+      ["زبان نباید مانع باشد", "Informy از انگلیسی، فارسی، روسی و عربی پشتیبانی می‌کند و ترجمه‌ها بررسی می‌شوند."],
+    ],
+    languageEyebrow: "به زبان خودتان", languageTitle: "اطلاعات باید", languageEnd: "قابل فهم باشد.",
+    languageDescription: "زبان مورد علاقه خود را انتخاب کنید. محتوای ترجمه‌شده بیشتری به‌تدریج اضافه و بررسی می‌شود.",
+    languageStatus: "پشتیبانی زبانی در حال گسترش است", footer: "اطلاعات روشن‌تر؛ گام‌های بعدی مطمئن‌تر.", disclaimer: "پروژه اطلاع‌رسانی · نه مشاوره حقوقی",
+    languageLabel: "انتخاب زبان",
+  },
+  ru: {
+    navGuides: "Руководства", navNews: "Последние новости", navCases: "Истории студентов",
+    navPathways: "Варианты", navHow: "Как это помогает", navLanguages: "Языки", explore: "Открыть руководство",
+    eyebrow: "ДЛЯ ВАШЕГО НОВОГО ЭТАПА", titleStart: "Разберитесь в", titleEmphasis: "следующем шаге", titleEnd: "в России.",
+    heroDescription: "Понятная и практичная информация для иностранных студентов о видах на жительство и важных административных процедурах в России.",
+    exploreOptions: "Изучить варианты", seeHow: "Как помогает Informy", heroNote: "Помогаем сделать сложную информацию понятнее.",
+    trust: ["Понятные объяснения", "Практические шаги", "Опыт студентов", "Официальные источники"],
+    start: "ХОРОШЕЕ МЕСТО ДЛЯ НАЧАЛА", find: "Найдите нужную", findEnd: "информацию.",
+    intro: "Начинаете ли вы путь или уже готовите документы — двигайтесь шаг за шагом.",
+    topics: [
+      ["Разберитесь в вариантах", "Узнайте о РВПО и ВНЖ и различиях между этими основаниями.", "Начать с основ"],
+      ["Изучите порядок действий", "Практические пошаговые материалы помогут разобраться в административных процедурах.", "Руководства"],
+      ["Учитесь на опыте", "Читайте проверенные истории студентов. Личный опыт не является нормой закона.", "Скоро"],
+    ],
+    openGuides: "Открыть руководства", newsEyebrow: "БУДЬТЕ В КУРСЕ", newsTitle: "Новая информация", newsEmphasis: "в нужный момент.",
+    newsDescription: "Последние объявления и обновления для иностранных студентов в России.", latestNews: "Последние новости",
+    care: "ОТВЕТСТВЕННАЯ ИНФОРМАЦИЯ", official: "Что установлено законом.", personal: "Что является личным опытом.",
+    careDescription: "Миграционные процедуры требуют точной и актуальной информации. Informy показывает источники, дату проверки и отделяет личный опыт от официальных требований.",
+    principles: [
+      ["Официальные сведения с источниками", "Руководства содержат ссылки на авторитетные источники и дату последней проверки."],
+      ["Ответственная публикация историй", "Истории студентов проверяются и отделяются от официальных требований."],
+      ["Язык не должен быть барьером", "Informy поддерживает английский, персидский, русский и арабский языки; переводы проходят проверку."],
+    ],
+    languageEyebrow: "ВАШ ЯЗЫК — ВАШЕ ПОНИМАНИЕ", languageTitle: "Информация должна", languageEnd: "быть понятной.",
+    languageDescription: "Выберите удобный язык. Переведённые материалы будут постепенно добавляться и проверяться.",
+    languageStatus: "ЯЗЫКОВАЯ ПОДДЕРЖКА РАСШИРЯЕТСЯ", footer: "Больше ясности. Увереннее следующие шаги.", disclaimer: "Информационный проект · Не юридическая консультация",
+    languageLabel: "Выбрать язык",
+  },
+  ar: {
+    navGuides: "أدلة الهجرة", navNews: "آخر الأخبار", navCases: "تجارب الطلاب",
+    navPathways: "المسارات", navHow: "كيف يساعدك", navLanguages: "اللغات", explore: "استكشف الدليل",
+    eyebrow: "لبداية فصل جديد", titleStart: "افهم", titleEmphasis: "خطوتك التالية", titleEnd: "في روسيا.",
+    heroDescription: "معلومات واضحة وعملية للطلاب الدوليين حول تصاريح الإقامة والإجراءات المهمة في روسيا.",
+    exploreOptions: "استكشف الخيارات", seeHow: "كيف يساعدك Informy", heroNote: "نجعل المعلومات المعقدة أسهل للفهم.",
+    trust: ["شروحات واضحة", "خطوات عملية", "تجارب الطلاب", "أهمية المصادر الرسمية"],
+    start: "مكان جيد للبدء", find: "اعثر على", findEnd: "المعلومات التي تحتاجها.",
+    intro: "سواء كنت في بداية الطريق أو تستعد لتقديم المستندات، اتبع خطوة واضحة في كل مرة.",
+    topics: [
+      ["افهم خياراتك", "تعرّف على РВПО وВНЖ والاختلافات بين مسارات الإقامة.", "ابدأ بالأساسيات"],
+      ["اتبع الإجراءات", "استكشف إرشادات عملية خطوة بخطوة لفهم الإجراءات الإدارية.", "أدلة الهجرة"],
+      ["تعلّم من التجارب", "اقرأ تجارب طلاب تمت مراجعتها. التجربة الشخصية ليست قاعدة قانونية.", "قريباً"],
+    ],
+    openGuides: "افتح الأدلة", newsEyebrow: "ابقَ على اطلاع", newsTitle: "معلومات جديدة،", newsEmphasis: "في الوقت المناسب.",
+    newsDescription: "تابع آخر الإعلانات والتحديثات للطلاب الدوليين في روسيا.", latestNews: "استكشف آخر الأخبار",
+    care: "معلومات بمسؤولية", official: "اعرف ما هو رسمي.", personal: "ميّز التجربة الشخصية.",
+    careDescription: "تتطلب إجراءات الهجرة معلومات دقيقة ومحدثة. يوضح Informy مصادر المعلومات وتاريخ مراجعتها ويميز التجارب الشخصية عن المتطلبات الرسمية.",
+    principles: [
+      ["معلومات رسمية مع مصادر واضحة", "تتضمن الأدلة روابط إلى مصادر موثوقة وتاريخ آخر مراجعة."],
+      ["مشاركة التجارب بمسؤولية", "تتم مراجعة قصص الطلاب قبل النشر وفصلها عن المتطلبات الرسمية."],
+      ["يجب ألا تكون اللغة عائقاً", "يدعم Informy الإنجليزية والفارسية والروسية والعربية، مع مراجعة الترجمات."],
+    ],
+    languageEyebrow: "بلغتك وبفهمك", languageTitle: "يجب أن تكون", languageEnd: "المعلومات مألوفة.",
+    languageDescription: "اختر اللغة التي تفضل القراءة بها. ستضاف المزيد من الترجمات وتراجع تدريجياً.",
+    languageStatus: "يجري توسيع دعم اللغات", footer: "معلومات أوضح. خطوات تالية بثقة أكبر.", disclaimer: "مشروع معلوماتي · ليس استشارة قانونية",
+    languageLabel: "اختر اللغة",
+  },
+} as const;
