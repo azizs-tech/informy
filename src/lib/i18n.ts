@@ -16,7 +16,7 @@ export const homeCopy = {
   en: {
     navGuides: "Migration guides", navNews: "Latest news", navCases: "Case studies",
     navPathways: "Pathways", navHow: "How it helps", navLanguages: "Languages", explore: "Explore the guide",
-    eyebrow: "MADE FOR YOUR NEXT CHAPTER", titleStart: "Make sense of your", titleEmphasis: "next step", titleEnd: "in Russia.",
+    eyebrow: "MADE FOR YOUR NEXT CHAPTER", titleStart: "Figure out your", titleEmphasis: "next step", titleEnd: "in Russia.",
     heroDescription: "Clear, practical information for international students navigating residence permits and life’s important paperwork in Russia.",
     exploreOptions: "Explore your options", seeHow: "See how Informy helps", heroNote: "Built to make complicated information feel more approachable.",
     trust: ["Clear explanations", "Practical next steps", "Student perspectives", "Official sources matter"],
@@ -25,7 +25,8 @@ export const homeCopy = {
     topics: [
       ["Understand your options", "Get familiar with РВПО and ВНЖ, the terms you may encounter, and how the pathways differ.", "Start with the basics"],
       ["Follow the process", "Explore practical, step-by-step guidance designed to make administrative procedures easier to understand.", "Explore migration guides"],
-      ["Learn from experiences", "Read reviewed student case studies to understand what others experienced. Personal stories are not legal rules.", "Case studies — coming soon"],
+      ["Learn from experiences", "Read student case studies to understand what others experienced. Personal stories are not legal rules.", "Student experiences"],
+      ["Work in Russia", "Understand work-related routes and prepare questions about the documents that may apply to your situation.", "Explore work guidance"],
     ],
     openGuides: "Open guides", newsEyebrow: "KEEP UP TO DATE", newsTitle: "New information,", newsEmphasis: "when it matters.",
     newsDescription: "Find the latest announcements and updates for international students in Russia.", latestNews: "Explore latest news",
@@ -44,7 +45,7 @@ export const homeCopy = {
   fa: {
     navGuides: "راهنمای مهاجرت", navNews: "آخرین اخبار", navCases: "تجربه‌های دانشجویان",
     navPathways: "مسیرها", navHow: "چگونه کمک می‌کند", navLanguages: "زبان‌ها", explore: "مشاهده راهنما",
-    eyebrow: "برای فصل تازه‌ای از زندگی شما", titleStart: "قدم بعدی خود را", titleEmphasis: "بهتر بشناسید", titleEnd: "در روسیه.",
+    eyebrow: "برای فصل تازه‌ای از زندگی شما", titleStart: "قدم بعدی خود را", titleEmphasis: "پیدا کنید", titleEnd: "در روسیه.",
     heroDescription: "اطلاعات روشن و کاربردی برای دانشجویان بین‌المللی درباره مجوزهای اقامت و امور اداری مهم در روسیه.",
     exploreOptions: "بررسی گزینه‌ها", seeHow: "ببینید Informy چگونه کمک می‌کند", heroNote: "برای ساده‌تر کردن اطلاعات پیچیده.",
     trust: ["توضیحات روشن", "گام‌های عملی بعدی", "تجربه دانشجویان", "اهمیت منابع رسمی"],
@@ -53,7 +54,8 @@ export const homeCopy = {
     topics: [
       ["گزینه‌های خود را بشناسید", "با РВПО و ВНЖ و تفاوت مسیرهای اقامت آشنا شوید.", "از مبانی شروع کنید"],
       ["مراحل را دنبال کنید", "راهنمای گام‌به‌گام برای درک ساده‌تر روندهای اداری را بخوانید.", "راهنمای مهاجرت"],
-      ["از تجربه‌ها بیاموزید", "تجربه‌های بررسی‌شده دانشجویان را بخوانید. تجربه شخصی قانون نیست.", "به‌زودی"],
+      ["از تجربه‌ها بیاموزید", "تجربه‌های دانشجویان را بخوانید. تجربه شخصی قانون نیست.", "تجربه‌های دانشجویان"],
+      ["کار در روسیه", "با مسیرهای مرتبط با کار و مدارکی که ممکن است به شرایط شما مربوط باشد آشنا شوید.", "راهنمای کار"],
     ],
     openGuides: "باز کردن راهنماها", newsEyebrow: "به‌روز بمانید", newsTitle: "اطلاعات تازه،", newsEmphasis: "در زمان مناسب.",
     newsDescription: "آخرین اطلاعیه‌ها و خبرهای مفید برای دانشجویان بین‌المللی در روسیه.", latestNews: "مشاهده آخرین اخبار",
@@ -72,7 +74,7 @@ export const homeCopy = {
   ru: {
     navGuides: "Руководства", navNews: "Последние новости", navCases: "Истории студентов",
     navPathways: "Варианты", navHow: "Как это помогает", navLanguages: "Языки", explore: "Открыть руководство",
-    eyebrow: "ДЛЯ ВАШЕГО НОВОГО ЭТАПА", titleStart: "Разберитесь в", titleEmphasis: "следующем шаге", titleEnd: "в России.",
+    eyebrow: "ДЛЯ ВАШЕГО НОВОГО ЭТАПА", titleStart: "Определите", titleEmphasis: "следующий шаг", titleEnd: "в России.",
     heroDescription: "Понятная и практичная информация для иностранных студентов о видах на жительство и важных административных процедурах в России.",
     exploreOptions: "Изучить варианты", seeHow: "Как помогает Informy", heroNote: "Помогаем сделать сложную информацию понятнее.",
     trust: ["Понятные объяснения", "Практические шаги", "Опыт студентов", "Официальные источники"],
@@ -81,7 +83,8 @@ export const homeCopy = {
     topics: [
       ["Разберитесь в вариантах", "Узнайте о РВПО и ВНЖ и различиях между этими основаниями.", "Начать с основ"],
       ["Изучите порядок действий", "Практические пошаговые материалы помогут разобраться в административных процедурах.", "Руководства"],
-      ["Учитесь на опыте", "Читайте проверенные истории студентов. Личный опыт не является нормой закона.", "Скоро"],
+      ["Учитесь на опыте", "Читайте истории студентов. Личный опыт не является нормой закона.", "Опыт студентов"],
+      ["Работа в России", "Узнайте о трудовых процедурах и документах, которые могут относиться к вашей ситуации.", "Руководство по работе"],
     ],
     openGuides: "Открыть руководства", newsEyebrow: "БУДЬТЕ В КУРСЕ", newsTitle: "Новая информация", newsEmphasis: "в нужный момент.",
     newsDescription: "Последние объявления и обновления для иностранных студентов в России.", latestNews: "Последние новости",
@@ -100,7 +103,7 @@ export const homeCopy = {
   ar: {
     navGuides: "أدلة الهجرة", navNews: "آخر الأخبار", navCases: "تجارب الطلاب",
     navPathways: "المسارات", navHow: "كيف يساعدك", navLanguages: "اللغات", explore: "استكشف الدليل",
-    eyebrow: "لبداية فصل جديد", titleStart: "افهم", titleEmphasis: "خطوتك التالية", titleEnd: "في روسيا.",
+    eyebrow: "لبداية فصل جديد", titleStart: "اكتشف", titleEmphasis: "خطوتك التالية", titleEnd: "في روسيا.",
     heroDescription: "معلومات واضحة وعملية للطلاب الدوليين حول تصاريح الإقامة والإجراءات المهمة في روسيا.",
     exploreOptions: "استكشف الخيارات", seeHow: "كيف يساعدك Informy", heroNote: "نجعل المعلومات المعقدة أسهل للفهم.",
     trust: ["شروحات واضحة", "خطوات عملية", "تجارب الطلاب", "أهمية المصادر الرسمية"],
@@ -109,7 +112,8 @@ export const homeCopy = {
     topics: [
       ["افهم خياراتك", "تعرّف على РВПО وВНЖ والاختلافات بين مسارات الإقامة.", "ابدأ بالأساسيات"],
       ["اتبع الإجراءات", "استكشف إرشادات عملية خطوة بخطوة لفهم الإجراءات الإدارية.", "أدلة الهجرة"],
-      ["تعلّم من التجارب", "اقرأ تجارب طلاب تمت مراجعتها. التجربة الشخصية ليست قاعدة قانونية.", "قريباً"],
+      ["تعلّم من التجارب", "اقرأ تجارب الطلاب. التجربة الشخصية ليست قاعدة قانونية.", "تجارب الطلاب"],
+      ["العمل في روسيا", "تعرّف على إجراءات العمل والمستندات التي قد تنطبق على حالتك.", "دليل العمل"],
     ],
     openGuides: "افتح الأدلة", newsEyebrow: "ابقَ على اطلاع", newsTitle: "معلومات جديدة،", newsEmphasis: "في الوقت المناسب.",
     newsDescription: "تابع آخر الإعلانات والتحديثات للطلاب الدوليين في روسيا.", latestNews: "استكشف آخر الأخبار",
