@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGuide, migrationGuides } from "@/lib/guides";
+import SiteHeader from "@/components/site-header";
 
 export function generateStaticParams() {
   return migrationGuides.map((guide) => ({ slug: guide.slug }));
@@ -13,10 +14,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
 
   return (
     <main className="content-page">
-      <header className="content-header">
-        <Link className="brand" href="/"><span className="brand-mark">i</span><span>informy</span></Link>
-        <nav><Link href="/guides">All guides</Link><Link href="/news">Latest news</Link><Link href="/">Home</Link></nav>
-      </header>
+      <SiteHeader />
       <article className="article-content">
         <Link className="back-link" href="/guides">← All migration guides</Link>
         <span className="eyebrow">GENERAL MIGRATION INFORMATION</span>
