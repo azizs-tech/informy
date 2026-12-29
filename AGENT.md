@@ -77,11 +77,11 @@ Definition of done: implementation complete, tests added where appropriate, lint
 
 | ID | Status | Description | Acceptance |
 |---|---|---|---|
-| T-01 | In progress · agent-openai · 2026-12-29 | Bootstrap repository guidance, app shell, Docker, and CI. | App scaffold exists; docs and environment template exist; CI runs lint/typecheck/tests/build; Dockerfile is present. |
-| T-02 | Planned | Define the information architecture and multilingual content model. | Content types, language strategy, source metadata, and navigation are documented and reviewed. |
+| T-01 | Complete · merged to main · 2026-12-29 | Bootstrap repository guidance, app shell, Docker, and CI. | App scaffold exists; docs and environment template exist; CI runs lint/typecheck/tests/build; Dockerfile is present. |
+| T-02 | In progress · agent-openai · 2026-12-29 | Build the initial content hub skeleton for news and student case studies. | Public listing/detail routes and editorial preview routes exist; only published and reviewed content is visible; no persistence or auth is claimed. |
 | T-03 | Planned | Build the guides and official-source content experience. | Responsive guide pages show source, review date, and clear official-information labeling. |
 | T-04 | Planned | Design PostgreSQL schema and data access for content and case studies. | Schema and migration plan reviewed; no hosted migration without owner approval. |
-| T-05 | Planned | Implement case-study submission, admin moderation, and search. | Public submissions are pending; only approved cases are published and searchable. |
+| T-05 | Planned | Implement persistent case-study submission, admin moderation, and search. | Secure submissions are pending; only approved, anonymized, consented cases are published and searchable. |
 | T-06 | Planned | Implement four-language content and translation review workflow. | English, Persian, Russian, and Arabic content can be managed; translations are reviewable before publication. |
 | T-07 | Planned | Add authentication and administrator permissions. | Protected moderation actions require authenticated administrator access and have tests. |
 | T-08 | Planned | Prepare deployment configuration and operational checks. | Deployment guide and health checks are documented; actual production deployment requires owner approval. |
