@@ -83,7 +83,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
         SELECT created.id, ${locale}, ${title}, ${summary || title}, ${body}, true, ${actor}, now() FROM created
         RETURNING case_study_id
       ), changed AS (
-        UPDATE case_submissions SET status=${action === "approve" ? "approved" : "in_review"}, reviewed_by=${actor}, reviewed_at=now(), anonymized_at=CASE WHEN ${action === "approve"} THEN now() ELSE anonymized_at END, created_case_study_id=(SELECT id FROM created)
+        UPDATE case_submissions SET status=${action === "approve" ? "approved" : "in_review"}, reviewed_by=${actor}, reviewed_at=now(), anonymized_at=CASE WHEN ${action === "approve"} THEN now() ELSE anonymized_at END, privacy_reviewed_at=CASE WHEN ${action === "approve"} THEN now() ELSE privacy_reviewed_at END, created_case_study_id=(SELECT id FROM created)
         WHERE id=${id} AND EXISTS(SELECT 1 FROM saved) RETURNING id
       )
       INSERT INTO content_audit_log(actor_user_id,entity_type,entity_id,action,details)
