@@ -26,4 +26,5 @@ CREATE TABLE news_submission_translations (
 );
 ALTER TABLE content_audit_log DROP CONSTRAINT content_audit_log_entity_type_check;
 ALTER TABLE content_audit_log ADD CONSTRAINT content_audit_log_entity_type_check CHECK (entity_type IN ('news_article','case_study','case_submission','news_submission','migration_guide','source','user'));
+ALTER TABLE case_submission_translations ADD COLUMN summary text NOT NULL DEFAULT '';
 CREATE INDEX news_submissions_status_submitted_idx ON news_submissions(status, submitted_at DESC);
