@@ -28,11 +28,11 @@ export async function POST(request: Request, context: { params: Promise<{ type: 
   const summary = body.summary;
   const narrative = body.body;
   const contact = typeof body.contact === "string" && body.contact.trim() ? body.contact.trim().slice(0, 254) : null;
-  if (contact && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact)) return NextResponse.json({ error: "Enter a valid contact email address or leave it blank." }, { status: 400 });
+  if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return NextResponse.json({ error: "Enter a valid contact email address or leave it blank." }, { status: 400 });
   if (!validText(title, 5, 160) || !validText(summary, 10, 400) || !validText(narrative, 80, 12000)) {
     return NextResponse.json({ error: "Please provide a title, short summary, and a detailed description within the stated limits." }, { status: 400 });
   }
-  if (body.consentToReview !== true || body.consentToPublish !== true) return NextResponse.json({ error: "You must agree to editorial review before submitting." }, { status: 400 });
+  if (body.consentToReview !== true || body.consentToPublish !== true) return NextResponse.json({ error: "You must agree to editorial review and publication before submitting." }, { status: 400 });
 
   const sql = getSql();
   try {
