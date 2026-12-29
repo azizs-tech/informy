@@ -43,8 +43,8 @@ export async function POST(request: Request, context: { params: Promise<{ type: 
           VALUES (${contact}, ${locale}, true, true, now(), 'pending_review')
           RETURNING id
         )
-        INSERT INTO case_submission_translations (submission_id, locale, title, narrative)
-        SELECT id, ${locale}, ${title.trim()}, ${narrative.trim()} FROM submission
+        INSERT INTO case_submission_translations (submission_id, locale, title, summary, narrative)
+        SELECT id, ${locale}, ${title.trim()}, ${summary.trim()}, ${narrative.trim()} FROM submission
         RETURNING submission_id
       `;
       if (!Array.isArray(rows) || rows.length === 0) throw new Error("Submission was not saved.");
