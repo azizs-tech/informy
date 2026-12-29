@@ -95,7 +95,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
   } else {
     const category = typeof input.category === "string" && categories.has(input.category) ? input.category : null;
     if (!category || summary.length < 10 || summary.length > 400) return NextResponse.json({ error: "A valid category and summary are required." }, { status: 400 });
-    const sourceUrl = typeof input.sourceUrl === "string" && /^https:\/\//i.test(input.sourceUrl) ? input.sourceUrl.slice(0,2048) : null;
+    const sourceUrl = typeof input.sourceUrl === "string" && input.sourceUrl.trim() ? input.sourceUrl.trim().slice(0,2048) : null;
+    if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return NextResponse.json({ error: "Source links must use HTTPS." }, { status: 400 });
     const rows = await sql`
       WITH source AS (
         SELECT s.id, s.source_url, t.locale FROM news_submissions s
@@ -108,6 +109,15 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
         INSERT INTO news_articles(slug,category,status,published_at,created_by,updated_by)
         SELECT 'student-news-' || replace(id::text,'-',''), ${category}, 'published', now(), ${actor}, ${actor}
         FROM source WHERE ${action === "approve"} AND EXISTS(SELECT 1 FROM saved) RETURNING id
+      ), source_record AS (
+        INSERT INTO information_sources(label,url,source_type,notes)
+        SELECT 'Student-submitted news source', COALESCE(${sourceUrl}, source_url), 'news', 'Submitted by a student; checked during editorial review.'
+        FROM source WHERE ${action === "approve"} AND COALESCE(${sourceUrl}, source_url) IS NOT NULL
+        RETURNING id
+      ), linked_source AS (
+        INSERT INTO news_article_sources(article_id,source_id)
+        SELECT article.id, source_record.id FROM article CROSS JOIN source_record
+        RETURNING article_id
       ), translated AS (
         INSERT INTO news_translations(article_id,locale,title,summary,body,reviewed,reviewed_by,reviewed_at)
         SELECT article.id, ${locale}, ${title}, ${summary}, ${body}, true, ${actor}, now() FROM article RETURNING article_id
