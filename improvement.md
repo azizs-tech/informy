@@ -2,15 +2,19 @@
 
 ## Completed
 - T-01 — Project foundation, CI, Docker, and documentation.
-- T-02 — Content hub skeleton for news and student case studies.
+- T-02 — News and student case-study content hub skeleton.
 - T-03 — Introductory migration guides for migration basics, РВПО, and ВНЖ, with source and review metadata.
+- T-04 — Multilingual interface foundation: four languages, language selection, translated landing page, and RTL support.
 
 ## In progress
-- T-04 — Multilingual interface foundation: language selection, translated landing page, and RTL support for Persian and Arabic.
+- T-05 — Complete frontend translation coverage for guides, news, case-study, and submission routes. Keep draft translations visibly unapproved and gate localized article display on translation review.
 
 ## Next
-- Complete translation coverage for guides, news, case-study and submission interfaces.
-- Add a translation review workflow so translated legal information is approved before publication.
-- Design the Neon/PostgreSQL content schema and migrations.
-- Implement secure authentication, moderation, persistent news and case submissions, and search.
-- Prepare Render deployment only after application, database, security, and operational checks are ready.
+- T-06 — Design the Neon/PostgreSQL content schema and migrations.
+- T-07 — Implement secure authentication, moderation, persistent news and case submissions, translation approval workflow, and search.
+- T-08 — Prepare Render deployment only after application, database, security, and operational checks are ready.
+
+## Open findings
+- Guide translations are first-pass drafts and need qualified language and legal review before approval.
+- The current legal guide source links use consolidated legislation pages; replace or supplement them with authoritative official government sources after checking the current text.
+- The supplied case-study narratives require publication consent and privacy review before any public release.

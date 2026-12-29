@@ -1,13 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseDetailContent from "@/components/case-detail-content";
 import { getPublishedCases } from "@/lib/content";
-import SiteHeader from "@/components/site-header";
 
 export default async function CaseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const study = getPublishedCases("en").find((item) => item.slug === slug);
   if (!study) notFound();
-  const content = study.translations.en;
-  if (!content) notFound();
-  return <main className="content-page"><SiteHeader /><article className="article-detail"><span className="category-label">STUDENT EXPERIENCE</span><h1>{content.title}</h1><p className="article-summary">{content.summary}</p><div className="article-body">{content.body}</div><p className="disclaimer">This is an individual experience, not legal advice or a guarantee that another application will have the same outcome.</p><Link className="back-link" href="/cases">← Back to case studies</Link></article></main>;
+  return <CaseDetailContent study={study} />;
 }

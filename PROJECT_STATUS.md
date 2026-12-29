@@ -1,7 +1,7 @@
 # Project status
 
 **Project:** Informy  
-**Stage:** T-05 — multilingual content routes (in progress)
+**Stage:** T-05 — frontend translation coverage
 
 ## What exists
 - Responsive Next.js + TypeScript web application foundation.
@@ -9,20 +9,22 @@
 - Case-study submission-intent page and editorial preview pages (not yet connected to storage or authentication).
 - Initial migration guides for migration basics, РВПО, and ВНЖ, with legal references and visible editorial-review warnings.
 - English, Persian, Russian, and Arabic language selection; Persian and Arabic use right-to-left document direction.
-- Shared locale-aware navigation and language selector across content, detail, submission, and admin routes.
-- Public route interface copy now localized in English, Persian, Russian, and Arabic for guide listing, news, case studies, submission, and admin preview pages.
-- News and case listing queries now select content in the active locale rather than always requesting English.
+- Shared locale-aware navigation and language selection across content, detail, submission, and admin routes.
+- Localized route interface copy for guide, news, case-study, submission, and admin preview pages.
+- Full first-pass guide titles, summaries, section headings, paragraphs, and bullet translations in English, Persian, Russian, and Arabic. All guide translations remain marked for human/editorial/legal review.
+- News and case detail interfaces now respect the selected language when a reviewed translation exists; they show an explicit English fallback notice when it does not.
+- News and case listing queries select only content with a reviewed translation in the active locale.
 - Source inventory for the newly supplied Persian migration-information and case-study document; personal case narratives are not copied into this public repository.
 - CI workflow for lint, typecheck, tests, and production build.
 
 ## In flight
-- **T-05:** Complete translation coverage and translation review. The route-level interface is localized, but the guide bodies and future news/case content still require reviewed translations. Detail-page labels and full article bodies must be checked for language consistency.
+- **T-05:** Finish and verify frontend translation coverage. Guide translations are first-pass drafts and require qualified human review before being marked approved. Future news and case articles must have a reviewed translation for each language in which they are published.
 - **Content intake:** 20 supplied case-study entries and 10 general-information topics have been catalogued. General-information claims require legal/source verification before publication. Case narratives require explicit publication consent and anonymisation before they can be placed in this public repository or made visible.
 
 ## Important limitations
 - The supplied case-study narratives are not committed to this public repository because they contain individual experiences and potentially identifying combinations of dates, locations, institutions, and circumstances. They remain unpublished pending consent and privacy review.
 - The supplied general migration notes are inventoried but not treated as verified legal guidance. Some sections discuss proposed legislation, local administrative practice, medical matters, fees, and future changes; each must be checked against current primary sources before publication.
-- Guide detail content remains English-only and marked for review. The language selector does not yet translate the complete guide body.
+- Guide translations are draft translations, not legally or professionally reviewed translations. Legal meaning must be checked before approval or reliance.
 - News and case content still has no persistent content-management system.
 - Admin previews are not protected by authentication and cannot save, edit, approve, or publish.
 - The case submission page does not transmit or store information.
