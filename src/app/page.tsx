@@ -14,7 +14,7 @@ const topics = [
     title: "Follow the process",
     description:
       "Explore practical, step-by-step guidance designed to make administrative procedures easier to understand.",
-    label: "Explore procedures",
+    label: "Explore migration guides",
   },
   {
     number: "03",
@@ -34,6 +34,7 @@ export default function Home() {
           <span>informy</span>
         </Link>
         <nav className="header-nav" aria-label="Main navigation">
+          <Link href="/guides">Migration guides</Link>
           <Link href="/news">Latest news</Link>
           <Link href="/cases">Case studies</Link>
           <a href="#pathways">Pathways</a>
@@ -105,6 +106,7 @@ export default function Home() {
               <h3>{topic.title}</h3>
               <p>{topic.description}</p>
               <div className="topic-label">{topic.label}</div>
+              {topic.number === "02" ? <Link className="topic-label" href="/guides">Open guides ↗</Link> : null}
             </article>
           ))}
         </div>

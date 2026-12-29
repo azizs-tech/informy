@@ -1,27 +1,25 @@
 # Project status
 
 **Project:** Informy  
-**Stage:** Content hub skeleton
+**Stage:** Migration guides and content foundation
 
 ## What exists
 - Responsive Next.js + TypeScript web application foundation.
-- Public Latest News page and news detail route, currently with an honest empty state.
-- Public student case-study listing/detail routes, with a submission-intent page.
-- Editorial preview pages for news preparation and case moderation.
-- Typed content models and publication-visibility rules for reviewed translations.
-- Home page links to news and case studies.
+- Public Latest News and student case-study listing/detail routes.
+- Case-study submission-intent page and editorial preview pages (not yet connected to storage or authentication).
+- Initial migration guides for migration basics, РВПО, and ВНЖ, with legal references and visible editorial-review warnings.
+- Guide content is separated from student experiences and includes source/review metadata.
+- CI workflow for lint, typecheck, tests, and production build.
 
 ## In flight
-- **T-02:** Initial content hub skeleton on branch `feat/T-02-content-hub-skeleton`.
+- **T-03:** Guides and official-source content experience.
 
 ## Important limitations
-- News and case content is currently an empty in-code collection; no real news or student cases have been invented.
-- Admin pages are visual workflow previews only. They are not protected by authentication and cannot save, edit, approve, or publish.
+- The guides are introductory summaries and remain marked for human/legal review; they are not final application checklists.
+- News and case content still has no persistent content-management system.
+- Admin previews are not protected by authentication and cannot save, edit, approve, or publish.
 - The case submission page does not transmit or store information.
-- Database, secure admin access, persistent content management, and deployment are not configured.
+- Database, secure admin access, full multilingual editorial workflow, and deployment are not configured.
 
 ## Blocked on owner
-- Case-study source material: owner will provide Persian case studies. Do not invent examples.
-- News publication: owner/editor must provide and verify actual announcements and their sources.
-- Legal content: needs authoritative source research and review before publication.
-- Hosted database, authentication, and deployment: require later design and explicit approval before infrastructure changes.
+- Hosted database, authentication, and deployment require later design and explicit approval before infrastructure changes.

@@ -20,3 +20,11 @@
 - **Risk:** Automated translations may distort legal terminology.
 - **Fix idea:** Keep translations in draft/pending-review state until an editor approves them.
 - **Status:** Open
+
+
+## IMP-004 — Guide content needs multilingual editorial review
+- **Severity:** Medium
+- **Where:** `src/lib/guides.ts`
+- **Risk:** The first guide summaries are English-only and are not yet approved legal translations.
+- **Fix idea:** Add Persian, Russian, and Arabic translations and require a qualified human reviewer to approve each language before presenting it as reviewed.
+- **Status:** Open
