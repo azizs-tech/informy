@@ -95,7 +95,7 @@ export const migrationGuides: MigrationGuide[] = [
       {
         heading: "Validity and changes in study",
         paragraphs: [
-          "Under Article 6.2, the permit is issued for the period of the qualifying study programme plus 180 calendar days after the end of the study period.",
+          "Under Article 6.2, the permit is issued for the period of the qualifying study programme plus 180 calendar days after the end of the study period. The law states that МВД decides whether to issue or refuse the permit within two months after the application.",
           "The law sets a 30-day deadline for a permit holder who is expelled in connection with a qualifying transfer to another state educational or scientific organization to provide evidence of enrolment at the new organization. Other changes in study status can have separate consequences; ask МВД and your university before changing or ending your studies."
         ],
       },
@@ -132,7 +132,7 @@ export const migrationGuides: MigrationGuide[] = [
       {
         heading: "After completing studies with РВПО",
         paragraphs: [
-          "Article 8(1.1) says that a ВНЖ may be issued after completion of the qualifying programme. The provision should be read together with the current wording of Article 6.2 and the applicable administrative procedure.",
+          "Article 8(1.1) provides a ВНЖ route after completion of the qualifying programme. Article 8(2.1) states that an eligible person covered by Article 8(1.1) may submit the application within three years after completing the programme without first obtaining an ordinary РВП. Eligibility still depends on the statutory programme and institution conditions.",
           "Do not treat reports that a particular regional officer asks for a job, a job related to the degree, or continued study as a universal statutory condition. If a local office asks for additional evidence, request the legal basis and current official document list."
         ],
       },
