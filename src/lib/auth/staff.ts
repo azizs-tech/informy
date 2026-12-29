@@ -2,9 +2,10 @@ import "server-only";
 
 import { auth, isAuthConfigured } from "@/lib/auth/server";
 import { getSql, isDatabaseConfigured } from "@/lib/db";
+import { isStaffRole, type StaffRole } from "./roles";
 
-export const staffRoles = ["admin", "editor", "moderator"] as const;
-export type StaffRole = (typeof staffRoles)[number];
+export { isStaffRole, staffRoles } from "./roles";
+export type { StaffRole } from "./roles";
 
 type StaffProfile = {
   id: string;
@@ -12,10 +13,6 @@ type StaffProfile = {
   display_name: string | null;
   role: StaffRole;
 };
-
-export function isStaffRole(role: unknown): role is StaffRole {
-  return typeof role === "string" && staffRoles.includes(role as StaffRole);
-}
 
 export type StaffAccess =
   | { status: "ok"; session: NonNullable<Awaited<ReturnType<typeof auth.getSession>>["data"]>; profile: StaffProfile }

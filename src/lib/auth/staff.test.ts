@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isStaffRole, staffRoles } from "./staff";
+import { isStaffRole, staffRoles } from "./roles";
 
 describe("staff role policy", () => {
   it("allows only the three configured staff roles", () => {
