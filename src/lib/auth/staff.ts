@@ -46,7 +46,13 @@ export async function getStaffAccess(): Promise<StaffAccess> {
         AND is_active = true
       LIMIT 1
     `;
-    const profile = rows[0] as StaffProfile | undefined;
+    // The Neon driver types expose both row-array and full-result shapes.
+    // The default client configuration returns rows, while this guard also
+    // safely handles a future fullResults configuration.
+    const resultRows = Array.isArray(rows)
+      ? (rows as StaffProfile[])
+      : (rows.rows as StaffProfile[]);
+    const profile = resultRows[0];
 
     if (!profile || !isStaffRole(profile.role)) {
       return { status: "forbidden" };
