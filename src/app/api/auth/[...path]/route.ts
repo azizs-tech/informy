@@ -1,6 +1,7 @@
 import { auth, isAuthConfigured } from "@/lib/auth/server";
 
 const handlers = auth.handler();
+type AuthRouteContext = Parameters<typeof handlers.GET>[1];
 
 function unavailable() {
   return Response.json(
@@ -10,9 +11,9 @@ function unavailable() {
 }
 
 function handle(method: keyof typeof handlers) {
-  return (request: Request) => {
+  return (request: Request, context: AuthRouteContext) => {
     if (!isAuthConfigured) return unavailable();
-    return handlers[method](request);
+    return handlers[method](request, context);
   };
 }
 
