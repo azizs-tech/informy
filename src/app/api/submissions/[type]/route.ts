@@ -31,7 +31,7 @@ export async function POST(request: Request, context: { params: Promise<{ type: 
   if (!validText(title, 5, 160) || !validText(summary, 10, 400) || !validText(narrative, 80, 12000)) {
     return NextResponse.json({ error: "Please provide a title, short summary, and a detailed description within the stated limits." }, { status: 400 });
   }
-  if (body.consentToReview !== true) return NextResponse.json({ error: "You must agree to editorial review before submitting." }, { status: 400 });
+  if (body.consentToReview !== true || body.consentToPublish !== true) return NextResponse.json({ error: "You must agree to editorial review before submitting." }, { status: 400 });
 
   const sql = getSql();
   try {
@@ -55,8 +55,8 @@ export async function POST(request: Request, context: { params: Promise<{ type: 
       if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return NextResponse.json({ error: "Source links must use HTTPS." }, { status: 400 });
       const rows = await sql`
         WITH submission AS (
-          INSERT INTO news_submissions (submitter_contact, preferred_locale, source_url, consent_to_review, status)
-          VALUES (${contact}, ${locale}, ${sourceUrl}, true, 'pending_review')
+          INSERT INTO news_submissions (submitter_contact, preferred_locale, source_url, consent_to_review, consent_to_publish, status)
+          VALUES (${contact}, ${locale}, ${sourceUrl}, true, true, 'pending_review')
           RETURNING id
         )
         INSERT INTO news_submission_translations (submission_id, locale, title, summary, body, category)
