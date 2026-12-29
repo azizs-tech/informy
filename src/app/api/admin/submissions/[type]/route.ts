@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { getSql } from "@/lib/db";
 import { getStaffAccess } from "@/lib/auth/staff";
 
 const categories = new Set(["immigration", "education", "announcements", "student-life"]);
