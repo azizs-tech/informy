@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { supportedLanguages } from "@/lib/project";
 
 const topics = [
@@ -28,10 +29,10 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="/" aria-label="Informy home">
+        <Link className="brand" href="/" aria-label="Informy home">
           <span className="brand-mark">i</span>
           <span>informy</span>
-        </a>
+        </Link>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#pathways">Pathways</a>
           <a href="#how-it-helps">How it helps</a>
@@ -137,7 +138,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="/"><span className="brand-mark">i</span><span>informy</span></a>
+        <Link className="brand footer-brand" href="/"><span className="brand-mark">i</span><span>informy</span></Link>
         <p>Clearer information. More confident next steps.</p>
         <span className="footer-note">Informational project · Not legal advice</span>
         <span className="copyright">© {new Date().getFullYear()} Informy</span>
