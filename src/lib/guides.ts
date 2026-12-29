@@ -6,7 +6,7 @@ export type GuideSource = {
 
 export type GuideSection = {
   heading: string;
-  paragraphs: string[];
+  paragraphs?: string[];
   bullets?: string[];
 };
 
