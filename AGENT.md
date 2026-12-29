@@ -6,8 +6,8 @@ Informy is a multilingual information platform for foreign students in Russia. I
 ## Stack and architecture
 - Next.js 16 App Router, React, TypeScript, and plain CSS.
 - Node.js 22; Vitest, ESLint flat config, TypeScript, and GitHub Actions.
-- Neon PostgreSQL is connected; the T-06 schema is applied to the shared production branch. Application data access remains to be implemented.
-- Neon Managed Auth is provisioned and the T-07 branch now contains the first application auth integration; see PROJECT_STATUS.md for what is and is not verified.
+- Neon PostgreSQL is connected; the T-06 schema is applied to the shared production branch. The T-07 branch adds server-side app access to it.
+- Neon Managed Auth is provisioned. Staff sign-in and OTP password setup are merged; app_users role enforcement is being added.
 - Planned hosting: Render.
 - Current languages: English (en), Persian (fa), Russian (ru), and Arabic (ar). Persian and Arabic use right-to-left document direction.
 - Route interface copy is maintained in src/lib/route-copy.ts; keep all four locale branches in sync when adding route UI.
@@ -39,5 +39,5 @@ Informy is a multilingual information platform for foreign students in Russia. I
 | T-04 | Complete | Multilingual interface foundation: four languages, language switcher, RTL support |
 | T-05 | In progress | Complete translation coverage and translation review workflow (PR #7 needs conflict resolution) |
 | T-06 | Done (PR #8, d31bdad) | PostgreSQL schema foundation; migration applied and 14 tables verified on Neon |
-| T-07 | In progress · PR #9 | Neon Auth sign-in and staff role gate are the first implementation increment; persistence, invites, moderation, and search remain |
+| T-07 | In progress | PR #9 sign-in, PR #10 OTP account setup merged; PR #11 app_users role mapping in review; persistence, moderation, and search remain |
 | T-08 | Planned | Render deployment readiness and operational checks |
