@@ -6,6 +6,7 @@ CREATE TABLE news_submissions (
   preferred_locale text NOT NULL DEFAULT 'en' CHECK (preferred_locale IN ('en','fa','ru','ar')),
   source_url text,
   consent_to_review boolean NOT NULL DEFAULT false,
+  consent_to_publish boolean NOT NULL DEFAULT false,
   status text NOT NULL DEFAULT 'pending_review' CHECK (status IN ('pending_review','in_review','approved','rejected','withdrawn')),
   submitted_at timestamptz NOT NULL DEFAULT now(),
   reviewed_by uuid REFERENCES app_users(id) ON DELETE SET NULL,
@@ -23,4 +24,6 @@ CREATE TABLE news_submission_translations (
   category text NOT NULL CHECK (category IN ('immigration','education','announcements','student-life')),
   UNIQUE(submission_id, locale)
 );
+ALTER TABLE content_audit_log DROP CONSTRAINT content_audit_log_entity_type_check;
+ALTER TABLE content_audit_log ADD CONSTRAINT content_audit_log_entity_type_check CHECK (entity_type IN ('news_article','case_study','case_submission','news_submission','migration_guide','source','user'));
 CREATE INDEX news_submissions_status_submitted_idx ON news_submissions(status, submitted_at DESC);
