@@ -8,6 +8,7 @@ Informy is a multilingual information platform for foreign students in Russia. I
 - Node.js 22; Vitest, ESLint, TypeScript, and GitHub Actions.
 - Planned database: Neon PostgreSQL. Planned hosting: Render.
 - Current language foundation: English (en), Persian (fa), Russian (ru), and Arabic (ar). Persian and Arabic use right-to-left document direction.
+- Route interface copy is maintained in `src/lib/route-copy.ts`; keep all four locale branches in sync when adding route UI.
 - No hosted database, authentication, or deployment is configured.
 
 ## Product and legal safety
@@ -16,6 +17,8 @@ Informy is a multilingual information platform for foreign students in Russia. I
 - Show legal act number, article, source URL, jurisdiction, and last verification date for legal guidance.
 - Mark content awaiting legal/editorial review; do not present it as a final checklist.
 - Student submissions must remain private and pending until consent, anonymization, and administrator review.
+- This repository is public. Do not commit raw student case narratives, identity details, contact details, or combinations of personal circumstances without explicit publication consent and a privacy review.
+- Treat user-supplied migration notes as source material, not proof of current law. Verify legal claims against primary/current sources and distinguish proposed bills, regional practices, and personal reports.
 - Never commit secrets, identity documents, or identifiable student data.
 - Do not deploy, alter hosted infrastructure, or apply hosted migrations without explicit owner approval.
 

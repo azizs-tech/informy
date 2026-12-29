@@ -1,14 +1,19 @@
-import Link from "next/link";
-import { getPublishedCases } from "@/lib/content";
-import LanguageSwitcher from "@/components/language-switcher";
+"use client";
 
-export const metadata = { title: "Student case studies | Informy", description: "Reviewed and anonymized student experiences." };
+import Link from "next/link";
+import SiteHeader from "@/components/site-header";
+import { getPublishedCases } from "@/lib/content";
+import { useLocale } from "@/components/locale-provider";
+import { useRouteCopy } from "@/lib/route-copy";
 
 export default function CasesPage() {
-  const cases = getPublishedCases("en");
-  return <main className="content-page"><header className="content-header"><Link className="brand" href="/"><span className="brand-mark">i</span><span>informy</span></Link><nav><Link href="/news">Latest news</Link><Link href="/">Home</Link></nav><LanguageSwitcher /></header>
-    <section className="content-hero"><span className="eyebrow">LEARN FROM EXPERIENCES</span><h1>Student case studies<span className="accent-dot">.</span></h1><p>Personal experiences can help you prepare, but they are not official legal guidance or a guarantee of an outcome.</p><Link className="solid-link" href="/cases/submit">Share your experience ↗</Link></section>
-    <section className="content-section">{cases.length === 0 ? <div className="empty-state"><span className="empty-icon">◎</span><h2>No published stories yet</h2><p>Student submissions will appear after an administrator reviews consent, removes identifying details, and approves the content.</p></div> : <div className="content-grid">{cases.map((study) => { const item = study.translations.en; return item ? <article className="content-card" key={study.id}><span className="category-label">STUDENT EXPERIENCE</span><h2>{item.title}</h2><p>{item.summary}</p><Link href={`/cases/${study.slug}`}>Read case ↗</Link></article> : null; })}</div>}</section>
-    <footer className="content-footer">Experiences are personal and do not replace official requirements.</footer>
+  const { locale } = useLocale();
+  const copy = useRouteCopy().cases;
+  const cases = getPublishedCases(locale);
+  return <main className="content-page"><SiteHeader />
+    <section className="content-hero"><span className="eyebrow">{copy.eyebrow}</span><h1>{copy.title}<span className="accent-dot">.</span></h1><p>{copy.description}</p><Link className="solid-link" href="/cases/submit">{copy.submit} ↗</Link></section>
+    <section className="content-section">{cases.length === 0 ? <div className="empty-state"><span className="empty-icon">◎</span><h2>{copy.emptyTitle}</h2><p>{copy.empty}</p></div> :
+      <div className="content-grid">{cases.map((study) => { const item = study.translations[locale]; return item ? <article className="content-card" key={study.id}><span className="category-label">STUDENT EXPERIENCE</span><h2>{item.title}</h2><p>{item.summary}</p><Link href={`/cases/${study.slug}`}>{copy.read} ↗</Link></article> : null; })}</div>}</section>
+    <footer className="content-footer">{copy.footer}</footer>
   </main>;
 }
