@@ -6,10 +6,10 @@ Informy is a multilingual information platform for foreign students in Russia. I
 ## Stack and architecture
 - Next.js App Router, React, TypeScript, and plain CSS.
 - Node.js 22; Vitest, ESLint, TypeScript, and GitHub Actions.
-- Planned database: Neon PostgreSQL. Planned hosting: Render.
-- Current language foundation: English (en), Persian (fa), Russian (ru), and Arabic (ar). Persian and Arabic use right-to-left document direction.
+- Neon PostgreSQL is connected; the T-06 schema is applied to the shared production branch. Application data access and authentication are not yet implemented.
+- Planned hosting: Render.
+- Current languages: English (en), Persian (fa), Russian (ru), and Arabic (ar). Persian and Arabic use right-to-left document direction.
 - Route interface copy is maintained in `src/lib/route-copy.ts`; keep all four locale branches in sync when adding route UI.
-- No hosted database, authentication, or deployment is configured.
 
 ## Product and legal safety
 - Keep official legal rules separate from student experiences.
@@ -20,7 +20,7 @@ Informy is a multilingual information platform for foreign students in Russia. I
 - This repository is public. Do not commit raw student case narratives, identity details, contact details, or combinations of personal circumstances without explicit publication consent and a privacy review.
 - Treat user-supplied migration notes as source material, not proof of current law. Verify legal claims against primary/current sources and distinguish proposed bills, regional practices, and personal reports.
 - Never commit secrets, identity documents, or identifiable student data.
-- Do not deploy, alter hosted infrastructure, or apply hosted migrations without explicit owner approval.
+- Do not deploy, alter hosted infrastructure, or apply additional hosted migrations without explicit owner approval.
 
 ## Development workflow
 - One task per branch and pull request.
@@ -36,7 +36,7 @@ Informy is a multilingual information platform for foreign students in Russia. I
 | T-02 | Complete | News and student case-study content hub skeleton |
 | T-03 | Complete | Introductory migration guides and legal-source metadata |
 | T-04 | Complete | Multilingual interface foundation: four languages, language switcher, RTL support |
-| T-05 | In progress | Complete translation coverage and translation review workflow |
-| T-06 | In progress | Neon/PostgreSQL schema foundation (migration and documentation); data-access integration remains |
-| T-07 | Planned | Authentication, moderation, persistent content management, and search |
+| T-05 | In progress | Complete translation coverage and translation review workflow (PR #7 needs conflict resolution) |
+| T-06 | Done (PR #8, d31bdad) | PostgreSQL schema foundation; migration applied and 14 tables verified on Neon |
+| T-07 | In progress · agent · 2026-12-29 | Secure authentication, role-protected moderation, persistent content management, and search |
 | T-08 | Planned | Render deployment readiness and operational checks |
