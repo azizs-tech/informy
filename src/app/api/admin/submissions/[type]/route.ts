@@ -98,7 +98,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
     if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) return NextResponse.json({ error: "Source links must use HTTPS." }, { status: 400 });
     if (action === "approve") {
       const existing = await sql`SELECT source_url FROM news_submissions WHERE id=${id} AND status IN ('pending_review','in_review')`;
-      const existingUrl = Array.isArray(existing) ? existing[0]?.source_url : null;
+      const existingRows = existing as Array<{ source_url: string | null }>;
+      const existingUrl = existingRows[0]?.source_url ?? null;
       if (!sourceUrl && !existingUrl) return NextResponse.json({ error: "Add and verify a source URL before publishing news." }, { status: 400 });
     }
     const rows = await sql`
