@@ -1,14 +1,7 @@
-"use client";
-
 import SiteHeader from "@/components/site-header";
-import { useRouteCopy } from "@/lib/route-copy";
+import AdminSubmissionQueue from "@/components/admin-submission-queue";
 
+export const dynamic = "force-dynamic";
 export default function AdminCasesPage() {
-  const copy = useRouteCopy().adminCases;
-  return <main className="content-page"><SiteHeader /><section className="form-page">
-    <span className="eyebrow">{copy.eyebrow}</span><h1>{copy.title}.</h1><p>{copy.description}</p>
-    <div className="admin-empty"><h2>{copy.emptyTitle}</h2><p>{copy.empty}</p></div>
-    <div className="workflow-steps">{copy.steps.map((step, index) => <div key={step}><b>{step}</b><span>{copy.stepText[index]}</span></div>)}</div>
-    <div className="notice-panel"><strong>{copy.noticeTitle}</strong><p>{copy.notice}</p></div>
-  </section></main>;
+  return <main className="content-page"><SiteHeader/><section className="content-hero"><span className="eyebrow">ADMIN · MODERATION</span><h1>Case study review.</h1><p>Review consent, edit the student’s text, remove identifying details, and publish only after privacy checks.</p></section><AdminSubmissionQueue type="cases"/></main>;
 }
