@@ -37,15 +37,13 @@ export async function GET(_request: Request, context: { params: Promise<{ type: 
 export async function PATCH(request: Request, context: { params: Promise<{ type: string }> }) {
   const access = await getStaffAccess();
   if (access.status !== "ok") return NextResponse.json({ error: "Not authorised." }, { status: access.status === "unauthenticated" ? 401 : access.status === "forbidden" ? 403 : 503 });
-  if (access.profile.role === "moderator" && request.headers.get("x-editorial-action") === "publish") {
-    return NextResponse.json({ error: "Moderators cannot publish content." }, { status: 403 });
-  }
   const { type } = await context.params;
   if (!["cases", "news"].includes(type)) return NextResponse.json({ error: "Unknown queue." }, { status: 404 });
   let input: Record<string, unknown>;
   try { input = await request.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
   const id = typeof input.id === "string" ? input.id : "";
   const action = input.action;
+  if (access.profile.role === "moderator" && action === "approve") return NextResponse.json({ error: "Moderators cannot publish content." }, { status: 403 });
   if (!/^[0-9a-f-]{36}$/i.test(id) || !["save","approve","reject"].includes(String(action))) return NextResponse.json({ error: "Invalid moderation request." }, { status: 400 });
   const sql = (await import("@/lib/db")).getSql();
   const actor = access.profile.id;
@@ -54,7 +52,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
     if (type === "cases") {
       await sql`WITH changed AS (UPDATE case_submissions SET status='rejected', reviewed_by=${actor}, reviewed_at=now(), review_notes=${typeof input.note === "string" ? input.note.slice(0,2000) : null} WHERE id=${id} AND status IN ('pending_review','in_review') RETURNING id) INSERT INTO content_audit_log(actor_user_id,entity_type,entity_id,action) SELECT ${actor},'case_submission',id,'rejected' FROM changed`;
     } else {
-      await sql`WITH changed AS (UPDATE news_submissions SET status='rejected', reviewed_by=${actor}, reviewed_at=now(), review_notes=${typeof input.note === "string" ? input.note.slice(0,2000) : null} WHERE id=${id} AND status IN ('pending_review','in_review') RETURNING id) INSERT INTO content_audit_log(actor_user_id,entity_type,entity_id,action) SELECT ${actor},'case_submission',id,'news_rejected' FROM changed`;
+      await sql`WITH changed AS (UPDATE news_submissions SET status='rejected', reviewed_by=${actor}, reviewed_at=now(), review_notes=${typeof input.note === "string" ? input.note.slice(0,2000) : null} WHERE id=${id} AND status IN ('pending_review','in_review') RETURNING id) INSERT INTO content_audit_log(actor_user_id,entity_type,entity_id,action) SELECT ${actor},'news_submission',id,'rejected' FROM changed`;
     }
     return NextResponse.json({ ok: true });
   }
@@ -118,7 +116,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ type:
         WHERE id=${id} AND EXISTS(SELECT 1 FROM saved) RETURNING id
       )
       INSERT INTO content_audit_log(actor_user_id,entity_type,entity_id,action,details)
-      SELECT ${actor},'case_submission',id,${action === "approve" ? "news_approved_and_published" : "news_edited"},jsonb_build_object('locale',${locale},'source_url',${sourceUrl}) FROM changed
+      SELECT ${actor},'news_submission',id,${action === "approve" ? "approved_and_published" : "edited"},jsonb_build_object('locale',${locale},'source_url',${sourceUrl}) FROM changed
       RETURNING entity_id
     `;
     if (!Array.isArray(rows) || rows.length === 0) return NextResponse.json({ error: "Submission not found or no matching translation." }, { status: 404 });
